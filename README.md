@@ -4,11 +4,13 @@
 
 从西北门进入，在鼎新楼前掠过国旗。镜头升至运动场上空，转向清湖，沿宋治平体育馆的临水立面飞到敬信楼。经过南苑与日新楼，绕行东区教学楼群，下降到五月花广场喷泉上方，最后从东门回望林荫道与校园。
 
+[主场景](JLU.blend) · [建模程序](source/) · [Windows 渲染说明](docs/Windows.md) · [参考资料](docs/References.md) · [授权与署名](LICENSING.md)
+
 ## 打开工程
 
 克隆完整仓库，用 Blender 5.3.1 打开 [JLU.blend](JLU.blend)。主文件直接读取同级 [assets/](assets/) 中的 12 张图像，路径均为相对路径。请保留文件夹结构。无需 Git LFS、额外插件或另行下载贴图，编辑时也不需要 Godot。若只想传输一个场景文件，可在 Blender 的“文件 → 外部数据”中打包资源，再另存副本。视频配乐仍由编码脚本从外部 WAV 读取。
 
-这是非官方校园外景重建项目。独立的 Godot 游戏仓库为 `JLU-Summer-Game`。本仓库保留原始建模程序、布局、摄影机动画与 Windows 渲染工具，不含渲染帧或游戏构建产物。
+这是非官方校园外景重建项目。想在校园里步行或骑行，可以前往 [Godot 游戏《向晚》](https://github.com/ZhangKX5522/JLU-Summer-Game) 或 [下载免安装版](https://github.com/ZhangKX5522/JLU-Summer-Game/releases/latest)。本仓库保留原始建模程序、布局、摄影机动画与 Windows 渲染工具，不含渲染帧或游戏构建产物。
 
 ## Windows 快速开始
 
@@ -71,3 +73,7 @@ blender -b --factory-startup --disable-autoexec JLU.blend --python-exit-code 1 -
 ## 素材说明
 
 [环境和纹理来源](docs/References.md)列出了 Poly Haven 的 CC0 素材。[配乐署名](docs/Score.md)说明了 Alexander Holm 的钢琴采样及 CC BY 3.0 许可。校名题字（含 `assets/insc.jpg`）、标识与第三方材料的权利归相应权利人。上述许可只适用于各自材料。
+
+## 许可证
+
+原创代码采用 [GPL-3.0-only](LICENSE)，原创模型和美术采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。第三方素材保留原许可。详见[授权范围与署名示例](LICENSING.md)。

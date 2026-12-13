@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd -text whitespace=cr-at-eol
+*.blend binary
+*.hdr binary
+*.jpg binary
+*.mp3 binary
+*.wav binary

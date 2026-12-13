@@ -1,0 +1,26 @@
+# Blender backups and local derivatives
+*.blend[0-9]*
+*.blend@
+/*.blend
+!/JLU.blend
+/frames/
+/tests/
+/renders/
+*.part.png
+*.mp4
+*.mov
+*.zip
+# Local Blender and FFmpeg executables
+/blender/
+/ffmpeg/
+*.exe
+*.dll
+# Editor and Python cache
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

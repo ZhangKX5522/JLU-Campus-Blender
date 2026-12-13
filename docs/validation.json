@@ -1,0 +1,62 @@
+{
+  "trees_removed": {
+    "road": 276,
+    "crowding": 120,
+    "building": 217,
+    "field": 35
+  },
+  "static_mesh_nearest_metres_frame_object": [
+    4.315,
+    74,
+    "西北门 · 硅谷大街"
+  ],
+  "static_hits_under_44cm": 0,
+  "blender": "5.3.1",
+  "objects": 6862,
+  "meshes": 283,
+  "unique_mesh_polygons": 1586350,
+  "trees": 6590,
+  "frames": 3744,
+  "fps": 24,
+  "max_speed_m_s": 49.873411166538844,
+  "max_heading_deg_s": 24.046364601084633,
+  "groups": {
+    "00 · 摄影机与斜阳": 2,
+    "14 · 乔木 | 西北门与国旗": 123,
+    "01 · 西北门与国旗": 6,
+    "02 · 鼎新楼": 11,
+    "14 · 乔木 | 清湖、运动场与北苑": 2242,
+    "03 · 清湖、运动场与北苑": 9,
+    "04 · 敬信楼": 1,
+    "05 · 西区沿路细部": 7,
+    "14 · 乔木 | 西区沿路细部": 188,
+    "06 · 宋治平体育馆与南苑": 16,
+    "07 · 日新、逸夫、中心图书馆与唐敖庆楼": 12,
+    "08 · 南部教学区": 6,
+    "14 · 乔木 | 五月花、东湖与东门": 477,
+    "09 · 五月花、东湖与东门": 11,
+    "14 · 乔木 | 东西校内道路及中部教学生活区": 2152,
+    "10 · 东西校内道路及中部教学生活区": 8,
+    "14 · 乔木 | 西侧及南侧附属区": 141,
+    "11 · 西侧及南侧附属区": 3,
+    "12 · 北侧生活区": 5,
+    "14 · 乔木 | 北侧生活区": 969,
+    "14 · 乔木 | 校界与近景草木": 298,
+    "13 · 校界与近景草木": 3,
+    "15 · 人物与自行车": 172
+  },
+  "external_images": [
+    "aerial_asphalt_01_Diffuse.jpg",
+    "aerial_asphalt_01_Displacement.jpg",
+    "bark_brown_02_Diffuse.jpg",
+    "bark_brown_02_Displacement.jpg",
+    "brick_wall_001_Diffuse.jpg",
+    "brick_wall_001_Displacement.jpg",
+    "concrete_pavement_02_Diffuse.jpg",
+    "concrete_pavement_02_Displacement.jpg",
+    "insc.jpg",
+    "leafy_grass_Diffuse.jpg",
+    "leafy_grass_Displacement.jpg",
+    "sunset.hdr"
+  ]
+}

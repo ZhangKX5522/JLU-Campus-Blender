@@ -1,0 +1,73 @@
+# 夕照前卫　吉林大学中心校区
+
+**Blender 5.3.1　／　156 秒连续航拍　／　24 fps　／　3840 × 1744**
+
+从西北门进入，在鼎新楼前掠过国旗。镜头升至运动场上空，转向清湖，沿宋治平体育馆的临水立面飞到敬信楼。经过南苑与日新楼，绕行东区教学楼群，下降到五月花广场喷泉上方，最后从东门回望林荫道与校园。
+
+## 打开工程
+
+克隆完整仓库，用 Blender 5.3.1 打开 [JLU.blend](JLU.blend)。主文件直接读取同级 [assets/](assets/) 中的 12 张图像，路径均为相对路径。请保留文件夹结构。无需 Git LFS、额外插件或另行下载贴图，编辑时也不需要 Godot。若只想传输一个场景文件，可在 Blender 的“文件 → 外部数据”中打包资源，再另存副本。视频配乐仍由编码脚本从外部 WAV 读取。
+
+这是非官方校园外景重建项目。独立的 Godot 游戏仓库为 `JLU-Summer-Game`。本仓库保留原始建模程序、布局、摄影机动画与 Windows 渲染工具，不含渲染帧或游戏构建产物。
+
+## Windows 快速开始
+
+安装 [Blender](https://www.blender.org/download/) 5.3.1。合成视频时还需要支持 libx264 的 [FFmpeg](https://ffmpeg.org/download.html)。以下示例假定本仓库位于 D 盘的 JLU 文件夹中，请在命令提示符 cmd.exe 中运行。
+
+```bat
+cd /d D:\JLU\JLU-Campus-Blender
+render.cmd check
+render.cmd test 921
+render.cmd all
+encode.cmd
+```
+
+在 PowerShell 中使用 `Set-Location 'D:\JLU\JLU-Campus-Blender'`，脚本名前加 `.\`。在命令提示符中也可以跳过试帧，检查通过后执行 `render.cmd all && encode.cmd`。
+
+- **检查**　核对活动摄影机、图片、输出目录、帧率及设备枚举。自动选择兼容 GPU，无可用后端时退回 CPU。
+- **试帧**　全质量结果单独写入 tests。第 921 帧可检查湖面和体育馆。其他关键帧见下表。
+- **正片**　frames 文件夹保留 16 位 RGB PNG。重新运行 all 时校验并跳过完整帧。分段可用 `render.cmd range 1 240`。图像序列压缩前约 140.1 GiB，实际用量随内容变化，建议连同视频及临时文件预留约 180 GiB。可先设 `set "JLU_OUTPUT=E:\JLU-Sunset"` 切换输出盘。
+- **视频**　默认生成 JLU.mp4。另可运行 `encode.cmd prores` 输出 JLU.mov，或 `encode.cmd --silent` 另存无声版。配乐与现场感音效在编码阶段加入，Blender 时间线上没有音轨。带声版发布时请保留[钢琴采样署名](docs/Score.md)。
+
+详见[设备选择、分段和续渲](docs/Windows.md)。若系统无法定位程序，先设置 BLENDER_EXE 和 FFMPEG_EXE。
+
+## 试帧与时间线
+
+| 帧号 | 场景 | 建议在目标机检查 |
+|---:|---|---|
+| 12、90 | 西北门、校名石 | 校名可读性、前景树冠遮挡 |
+| 243、267 | 五星红旗、鼎新楼 | 织物高光、褶皱轮廓、屋面高光 |
+| 602 | 田径场 | 蓝色跑道、看台阴影、转弯运动模糊 |
+| 833、921 | 清湖、宋治平体育馆 | 波峰细节、悬挑下方的层次、树影 |
+| 1041、1240、1419 | 敬信楼、南苑、日新楼 | 门厅与群楼尺度、窗玻璃反光 |
+| 1482、1508、1541 | 逸夫图书馆、吕振羽楼、法学楼 | 远近关系与暖灰色石材 |
+| 1631、1710、1939 | 匡亚明楼、王湘浩楼、逸夫教学楼 | 院落、条窗与屋面 |
+| 2157、2255、2323 | 中心图书馆、第三教学楼、东荣大厦 | 图书馆桁架、阶梯教室、弧面反射 |
+| 2600、2855 | 唐敖庆楼、五月花广场 | 蓝色玻璃、喷泉水柱与水滴 |
+| 3443、3721 | 东门与回望 | 校名、斜阳、天空高光层次 |
+
+## 文件与编辑
+
+- [JLU.blend](JLU.blend) 为可直接打开的主工程。全程一台摄影机，使用 Cycles、AgX、动态模糊、最高 144 次采样、自适应阈值 0.015 与 OIDN 高质量降噪。帧范围为 1 至 3744。城市外围仅为地面和天际过渡。
+- 在大纲视图中，00 为灯光和摄影机，01 至 13 为分区模型，14 开头的集合是共享网格的树木，15 为人物。若视口卡顿，可暂时关闭树木集合的眼睛图标，保留相机图标。
+- 外景所需图像全部随仓库提供，题字转成几何，旗帜、树梢和水面使用内置动画，无需下载素材、安装插件或烘焙模拟。assets 保留图像源文件、布局数据、[完整配乐](assets/score.wav)与钢琴采样。
+- source 保存分区建模程序。更改镜头可编辑 flight.py，太阳、空气透视和水纹在 environment.py，旗帜在 fabric.py。仅渲染时无需运行建模程序。
+- 如需从源程序重建，请复制工程到独立目录并先备份编辑过的文件。重建需要本机可用的中英文字体，会更新摄影机 CSV 与验证记录。可在副本的命令提示符下指定 `set "BUILD_TARGET=%CD%\Rebuilt.blend"`，再运行 `"%BLENDER_EXE%" -b --factory-startup --python-exit-code 1 -P source\build.py`。不指定目标时会写入 JLU.blend。系统字体差异可能改变新生成的楼名，交付版几何字形不受系统字体影响。
+
+## 核验范围
+
+[建模资料及局限](docs/References.md)列出资料依据和估算部分。[相机轨迹](docs/camera.csv)逐帧记录位置、视向、焦距与横滚角。[几何报告](docs/validation.json)记录树木清理、集合和静态表面距离抽查。[地标视线记录](docs/sightlines.json)列出 24 个构图取样点在感光面的位置及附近射线首先碰到的网格。
+
+仓库可在 macOS、Linux 等系统通过下列命令进行无渲染检查。请在仓库根目录运行，将 `blender` 换成本机可执行文件的路径。
+
+```sh
+blender -b --factory-startup --disable-autoexec JLU.blend --python-exit-code 1 -P tools/verify.py
+```
+
+[文件校验表](SHA256SUMS.txt)覆盖本版主场景、贴图、音频及脚本。校验原始文件可在 macOS 使用 `shasum -a 256 -c SHA256SUMS.txt`，Linux 使用 `sha256sum -c SHA256SUMS.txt`。编辑后相应文件的摘要会变化。
+
+几何检查不能判断曝光、材质真实感、降噪闪烁、显存余量或最终编码效果。实际 Windows 设备与驱动需以试帧为准。
+
+## 素材说明
+
+[环境和纹理来源](docs/References.md)列出了 Poly Haven 的 CC0 素材。[配乐署名](docs/Score.md)说明了 Alexander Holm 的钢琴采样及 CC BY 3.0 许可。校名题字（含 `assets/insc.jpg`）、标识与第三方材料的权利归相应权利人。上述许可只适用于各自材料。

@@ -43,7 +43,7 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
-if report.get('revision') in ('1.8','2.0','2.2'):
+if report.get('revision') in ('1.8','2.0','2.2','2.3'):
  assert s['jlu_revision']==report['revision'] and s['jlu_base_commit']==report['base_commit']
  assert len(images)==25 and 'dingxin_banner.png' in images
  for kind in ['granite_tile_03','white_plaster_02','weathered_brown_planks','concrete_wall_004']:
@@ -126,7 +126,7 @@ if report.get('revision') in ('1.8','2.0','2.2'):
      assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
  print('PASS / 1.8 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)
 
-if report.get('revision') in ('2.0','2.2'):
+if report.get('revision') in ('2.0','2.2','2.3'):
  assert report['previous_commit']==s['jlu_previous_commit']
  batches={o['campus_batch']:o for o in s.objects if o.get('campus_batch')}
  assert set(batches)=={'DingxinNorth','DingxinSouth','GymNorth','GymSouth','Qinghu','Yanhu','TowerNorth','TowerSouth'}
@@ -148,7 +148,7 @@ if report.get('revision') in ('2.0','2.2'):
  assert sum(o.name.startswith('北门') for o in orchard)==5
  print('PASS / 2.0 architectural batches, 18 lamp centres and 23 flowering trees',flush=True)
 
-if report['revision']=='2.2':
+if report['revision'] in ('2.2','2.3'):
  parts={o['detail21']:o for o in s.objects if o.get('detail21')}
  assert set(parts)=={'LibraryNorth','LibraryEast','PorticoNorth','PorticoSouth',
         'JingxinDrum','JingxinWing','Beiyuan3','Beiyuan4','Nanyuan7','NanyuanRack','NanyuanApron',
@@ -168,3 +168,19 @@ if report['revision']=='2.2':
  for key in ('QinghuBank','YanhuBank'):
   assert .63<parts[key].dimensions.z<1.2
  print('PASS / 2.1–2.2 near views and 28 lobby panes',flush=True)
+
+if report['revision']=='2.3':
+ ob,=[o for o in s.objects if o.get('rixin23')]
+ assert ob.name.startswith('日新楼') and ob['reference'].startswith('https://pic.jlu.edu.cn/')
+ assert report['rixin23']=={'triangles':len(ob.data.loop_triangles),'reference':ob['reference']}
+ assert len(ob.data.loop_triangles)<46529 and 25.7<ob.dimensions.z<25.8
+ mats=[m.name for m in ob.data.materials]
+ assert not any('青铜铝板' in m or '铜字' in m for m in mats)
+ def faces(label):
+  return [p for p in ob.data.polygons if mats[p.material_index]=='日新楼 | '+label]
+ assert len(faces('折板收边'))==84 and len(faces('展板底色'))==6 and len(faces('展板朱红'))==6
+ assert sum(p.area for p in faces('蓝灰镀膜玻璃'))>1000
+ name=faces('楼名金属字')
+ assert len(name)>150 and min(p.center.z for p in name)>9.5
+ assert max(p.center.z for p in name)>20.
+ print('PASS / Rixin 2.3, both screens, folded fins and high vertical lettering',flush=True)

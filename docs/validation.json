@@ -1,10 +1,10 @@
 {
-  "revision": "2.2",
+  "revision": "2.3",
   "blender": "5.3.1",
   "base_commit": "3dbeddd928273eebe1508e1c208535146ab0057a",
   "objects": 7048,
   "meshes": 438,
-  "unique_mesh_polygons": 2817575,
+  "unique_mesh_polygons": 2811180,
   "trees": 6590,
   "relocated_trees": 1094,
   "canopy_envelope_margin_m": 2.529,
@@ -117,7 +117,7 @@
     "tools/weibei.py": "17b306cecda0561a7cce7b21e187663361cd0d0cf7390acfa3e47af536444bba"
   },
   "tree_layout_sha256": "42fc6c1c1eec8a07506d53fad22d46dd6ce091486b1810eeafff8992c7539df0",
-  "previous_commit": "05c897f1b3c0f2c973b887eadbbb7d9439b6a541",
+  "previous_commit": "8c30c1143b05029e25488702303421d916f10579",
   "flowering_trees": 23,
   "facade_batches": {
     "DingxinNorth": {
@@ -218,5 +218,9 @@
       "triangles": 4657,
       "lights": 0
     }
+  },
+  "rixin23": {
+    "triangles": 37615,
+    "reference": "https://pic.jlu.edu.cn/_mediafile/tuku/2016/07/07/2nn1icnhm1.jpg"
   }
 }

@@ -17,7 +17,7 @@ from upgrade18 import clearance
 import rixin24, lv24, stadium24, bank24
 
 
-def run():
+def run(version='2.4',previous=BASE):
     scene=bpy.context.scene
     assert scene['jlu_revision']=='2.3' and not scene.get('jlu_season')
     assert not (OUTPUT/'JLU.blend').exists()
@@ -27,18 +27,20 @@ def run():
     bank=bank24.apply(GAME)
     lv=lv24.apply(GAME)
     field=stadium24.apply(GAME)
-    scene['jlu_revision']='2.4'
-    scene['jlu_previous_commit']=BASE
+    scene['jlu_revision']=version
+    scene['jlu_previous_commit']=previous
     info=bpy.data.texts['00 • 使用说明.txt']
-    info.from_string(info.as_string().replace('JLU Campus 2.3','JLU Campus 2.4',1)+
+    info.from_string(info.as_string().replace('JLU Campus 2.3','JLU Campus '+version,1)+
         '\n2.4　求实路、文苑路、运动场及周边建筑。实景依据见 docs/Revision24.md。')
+    if version=='2.5':
+        info.from_string(info.as_string()+'\n2.5　求实路东段、北苑三四舍前庭、北门至逸夫图书馆。依据见 docs/Revision25.md。')
     bpy.data.orphans_purge(do_recursive=True)
     bpy.context.view_layer.update()
     docs=OUTPUT/'docs'
     report=json.loads((docs/'validation.json').read_text(encoding='utf8'))
     path=np.genfromtxt(docs/'camera.csv',delimiter=',',skip_header=1)[:,2:5]
     del report['rixin23']
-    report.update(revision='2.4',blender=bpy.app.version_string,previous_commit=BASE,
+    report.update(revision=version,blender=bpy.app.version_string,previous_commit=previous,
                   objects=len(scene.objects),meshes=len(bpy.data.meshes),
                   unique_mesh_polygons=sum(len(m.polygons) for m in bpy.data.meshes),
                   groups={g.name:len(g.objects) for g in scene.collection.children},

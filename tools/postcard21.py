@@ -1,4 +1,4 @@
-"""JLU Campus 2.2–2.4 exterior photographs in Cycles. Run after tools/season.py.
+"""JLU Campus 2.2–2.5 exterior photographs in Cycles. Run after tools/season.py.
 
 The target is both the centre of interest and the focus plane. All positions
 are in Blender world metres and therefore include the original grade.
@@ -46,8 +46,8 @@ def leaves_for_still(scene,eye,target):
 
 
 def frame(scene,key):
-    if scene.get('jlu_revision') not in ('2.2','2.3','2.4') or scene.get('jlu_photo'):
-        raise ValueError('Load the original 2.2–2.4 scene for each photograph')
+    if scene.get('jlu_revision') not in ('2.2','2.3','2.4','2.5') or scene.get('jlu_photo'):
+        raise ValueError('Load the original 2.2–2.5 scene for each photograph')
     if key not in VIEWS:
         raise ValueError('JLU_PHOTO must be one of '+', '.join(VIEWS))
     camera=scene.camera

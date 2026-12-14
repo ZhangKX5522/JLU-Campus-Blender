@@ -2,7 +2,7 @@
 
 [游戏侧的照片与分区核查](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/references/review18.md)对应本工程集合 16。校图与实景照片用于检查轮廓、方位、铺装及题名，不随工程分发。
 
-- [学生公寓](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/references/dorm18.md)按学校宿舍图层分为北苑四栋、南苑九栋、文苑九栋。门廊中可见立体魏碑字、门框、拉手与蓝色侧牌。共 15 个手绘字形，无需安装字体。照片没有覆盖的次入口沿用同栋样式。
+- [学生公寓](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/references/dorm18.md)按学校宿舍图层分为北苑四栋、南苑九栋、文苑九栋。门廊中可见立体魏碑字、门框、拉手与蓝色侧牌。共 15 个手绘字形，无需安装字体。南苑四、七、八的正门铺地接到人行道。照片没有覆盖的次入口沿用同栋样式。
 - [两处教学楼入口](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/references/portals18.md)包含敬信楼北侧教育中心的弧形石屏、门窗和踏步，以及王湘浩楼东侧的门廊、铺装和扶手。后者方位按会议路线与校图核对，正面细部参照该楼可见的入口估算。
 - [鼎新楼与湖畔](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/references/garden18.md)使用分层枝组、针叶簇、阔叶和低篱，清湖与晏湖采用不同轮廓的石料和真实凹刻。清湖题石由校图定位，晏湖题石按对岸建筑及岛屿方位推定。
 - [唐敖庆楼实景](https://img-xhpfm.zhongguowangshi.com/News/201809/cdc20c9d2ece4fc0b05545dc4d113336.jpg)用于校正两翼外墙与中央塔楼的浅色花岗岩、窗间横梃及塔柱百叶。全校按平屋顶外缘生成泛水、压盖与接缝。四组 [CC0 贴图](References.md#天空和材质)通过[材质节点](../source/finishing.py)以米为单位投影，保留原有色差。

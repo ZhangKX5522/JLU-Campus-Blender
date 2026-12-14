@@ -20,13 +20,13 @@ Blender 版沿用航拍工程的树冠网格、旗帜动画、人物和光照。
 ## 重新生成主场景
 
 1. 用 Git 完整克隆本仓库，保留 [3dbeddd](https://github.com/ZhangKX5522/JLU-Campus-Blender/commit/3dbeddd928273eebe1508e1c208535146ab0057a) 的历史。该提交中的 JLU.blend 是未施加本轮校正的基底。脚本从 Git 读取并核对 SHA-256，无需切换分支。
-2. 在相邻目录准备 [JLU-Summer-Game](https://github.com/ZhangKX5522/JLU-Summer-Game) 的 1.7 版源码。将本地路径传给 `--game`。具体输入见[几何报告](validation.json)的 `game_source_sha256`。
+2. 在相邻目录准备 [JLU-Summer-Game 1.7 的源码快照](https://github.com/ZhangKX5522/JLU-Summer-Game/tree/86fad9f9548143511b0b7caa39b174f02893a4ff)。将本地路径传给 `--game`。具体输入见[几何报告](validation.json)的 `game_source_sha256`。
 3. 准备 Blender 5.3.1、Git、命令行工具 Zstandard（`zstd`）和带 NumPy、Shapely 2.1 或更高版本的 Python 3。下面的示例从本仓库根目录执行，可将 `blender` 换成可执行文件完整路径。
 
 ```sh
 python3 tools/rebuild17.py --game ../JLU-Summer-Game --blender blender --output ../Flight17
 ```
 
-[重建工具](../tools/rebuild17.py)把输入复制到独立临时目录，调用游戏的 [scene17.py](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/master/tools/scene17.py) 和本仓库的 [upgrade17.py](../source/upgrade17.py)，生成新场景、配套 assets 及轨迹与校验报告。输出目录必须尚不存在。脚本以无损 Zstandard 压缩主文件，再重新打开做视线和资源检查，成功后才移至指定目录。重新保存的 .blend 可能有不同的文件摘要。
+[重建工具](../tools/rebuild17.py)把输入复制到独立临时目录，调用游戏的 [scene17.py](https://github.com/ZhangKX5522/JLU-Summer-Game/blob/86fad9f9548143511b0b7caa39b174f02893a4ff/tools/scene17.py) 和本仓库的 [upgrade17.py](../source/upgrade17.py)，生成新场景、配套 assets 及轨迹与校验报告。输出目录必须尚不存在。脚本以无损 Zstandard 压缩主文件，再重新打开做视线和资源检查，成功后才移至指定目录。重新保存的 .blend 可能有不同的文件摘要。
 
 `assets/trees17.raw` 保存同版游戏几何导出得到的 `qa/aligned-trees.raw`。每棵树对应八个小端 32 位浮点数，分别为游戏坐标 XYZ、三轴缩放、朝向弧度和树型编号。楼名几何使用的马善政字体随游戏源码提供，标语图像和校训花坛字模已生成。授权说明见[素材与署名](../LICENSING.md)。

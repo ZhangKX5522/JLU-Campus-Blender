@@ -487,6 +487,7 @@ def check_canopies(path):
 def game_sources():
     import scene17
     scripts=['scene17','signs','court_layout','weibei','paving17','streets17','terrace','finishes18']
+    if 'ground24' in scene17.REVISIONS:scripts.append('streets24')
     files=['tools/'+s+'.py' for s in scripts+['align_'+k for k in scene17.REVISIONS]]
     files+=['game/world/land.jlu','game/world/insc.jpg','tools/nature/trees.raw',
             'game/street/willows.txt','tools/typeface/MaShanZheng-Regular.ttf']

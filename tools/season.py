@@ -244,7 +244,7 @@ def winter():
 
 
 def apply(season):
-    if SCENE.get('jlu_revision') not in ('2.0','2.2','2.3') or SCENE.get('jlu_season'):
+    if SCENE.get('jlu_revision') not in ('2.0','2.2','2.3','2.4') or SCENE.get('jlu_season'):
         raise ValueError('Load a fresh JLU Campus 2.x file for each preset')
     if season!='summer':
         sky(season)

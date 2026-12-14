@@ -1,4 +1,4 @@
-"""JLU Campus 2.2–2.3 exterior photographs in Cycles. Run after tools/season.py.
+"""JLU Campus 2.2–2.4 exterior photographs in Cycles. Run after tools/season.py.
 
 The target is both the centre of interest and the focus plane. All positions
 are in Blender world metres and therefore include the original grade.
@@ -12,7 +12,7 @@ import bmesh
 # Camera, focus mark, focal length, f-stop. Sunlight comes from the chosen
 # seasonal preset. Leave room in the frame for changes to foliage and shadow.
 VIEWS={
-    'rixin':((-321.4,974.,2.4),(-330.9,953.,10.),21,5.6),
+    'rixin':((-341.4,846.,2.4),(-333.1,868.4,10.),21,5.6),
     'library':((-935.28,1033.52,4.37),(-925.53,1046.8,6.09),24,5.6),
     'dingxin':((-28.,332.,18.1),(-2.,231.,26.2),30,5.6),
     'jingxin':((89.,812.,3.2),(108.,829.,7.02),26,5.6),
@@ -46,8 +46,8 @@ def leaves_for_still(scene,eye,target):
 
 
 def frame(scene,key):
-    if scene.get('jlu_revision') not in ('2.2','2.3') or scene.get('jlu_photo'):
-        raise ValueError('Load the original 2.2 or 2.3 scene for each photograph')
+    if scene.get('jlu_revision') not in ('2.2','2.3','2.4') or scene.get('jlu_photo'):
+        raise ValueError('Load the original 2.2–2.4 scene for each photograph')
     if key not in VIEWS:
         raise ValueError('JLU_PHOTO must be one of '+', '.join(VIEWS))
     camera=scene.camera

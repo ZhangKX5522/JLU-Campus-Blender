@@ -12,8 +12,8 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE='3dbeddd928273eebe1508e1c208535146ab0057a'
 SHA256='65ad4c5288fade5fa2458f4070607788abca4e1ad5646e99181ed536e3922644'
 
-def main():
-    cli=ArgumentParser(description=__doc__)
+def main(upgrades=(),version='1.8'):
+    cli=ArgumentParser(description=f'Rebuild the JLU Campus {version} flight')
     cli.add_argument('--game',type=Path,default=ROOT.parent/'JLU-Summer-Game')
     cli.add_argument('--output',type=Path,required=True,help='New output directory')
     cli.add_argument('--blender',default=os.environ.get('BLENDER_EXE','blender'))
@@ -22,7 +22,7 @@ def main():
     out=args.output.resolve()
     if out.exists():cli.error('Choose a new output directory.')
     if not (game/'tools/scene17.py').is_file():
-        cli.error('Specify a JLU-Summer-Game 1.8 checkout with --game.')
+        cli.error(f'Specify a JLU-Summer-Game {version} checkout with --game.')
     for tool in ('git','zstd',args.blender):
         if not shutil.which(tool):cli.error('Executable missing: '+tool)
     subprocess.run([sys.executable,'-c','import numpy,shapely;assert hasattr(shapely,"constrained_delaunay_triangles")'],check=True)
@@ -54,6 +54,11 @@ def main():
             subprocess.run(cmd,cwd=ROOT,check=True,env=env)
         blender(original,'source/upgrade18.py')
         scene=build/'JLU.blend'
+        for name in upgrades:
+            original=build/'Previous.blend'
+            scene.rename(original)
+            blender(original,'source/'+name+'.py')
+            original.unlink()
         # A lossless Zstandard stream is read natively by Blender 5.3.
         compact=work/'compact.blend'
         subprocess.run(['zstd','-19','-T4',str(scene),'-o',str(compact)],check=True)

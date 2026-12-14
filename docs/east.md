@@ -6,6 +6,7 @@
 - 逸夫图书馆的弧墙竖向铜字和报告厅入口参照[吉林大学实景照片](https://jlusizheng.jlu.edu.cn/__local/7/8D/5A/D20C4D4639B81F0BD212EE164F5_E67A38DB_6C80A.jpg)与[街角照片](https://img.pconline.com.cn/images/upload/upc/tx/photoblog/1807/31/c0/100165315_1532987292297.jpg)。与五月花广场南侧的中心馆分开建模。
 - 逸夫教学楼参照[吉林大学后勤部门照片](https://hqc.jlu.edu.cn/__local/E/65/70/31C6C325B77D7CA55116C14BD0C_ECCBA4EE_76CC8.png)和[入口近景](https://aos-comment.amap.com/B01AF0C2BM/comment/acbbba1bafcec87f9b1562cd00cf9e30_2048_2048_80.jpg)，表现西侧凹入庭院、大跨度阶梯教室屋顶和北翼深色条窗。
 - 唐敖庆楼群以[正面实景](https://img-xhpfm.zhongguowangshi.com/News/201809/cdc20c9d2ece4fc0b05545dc4d113336.jpg)和[中央弧面](https://imagepphcloud.thepaper.cn/pph/image/285/661/885.jpg)为主要立面依据，保留双尖塔、蓝玻璃金色楼名、广阶、前置方柱、两翼和后侧庭院。
+- [2.4 求实路周边](Revision24.md)改用面向运动场的北门，并更新西邻莘子园和求实路对面的沿街建筑。
 - [2.3 的日新楼](Revision23.md)按吉大图库和门前实拍重做立面与楼名。旧版日新楼沿用虚拟校园图中的体量与采光拱，入口以[商铺照片](https://x0.ifengimg.com/res/2023/2812A8D89C40CAF78193FF1B44AC81A40A9662BF_size62_w720_h540.jpg)中的深玻璃、折线形金属格栅调整。商铺招牌和橱窗使用简化设计。
 - 东门湖畔玻璃长楼、圆厅、逸夫教学楼北侧弧形格栅与相邻三圆顶建筑按校园图外形估算。
 

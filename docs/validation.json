@@ -1,12 +1,12 @@
 {
-  "revision": "2.3",
+  "revision": "2.4",
   "blender": "5.3.1",
   "base_commit": "3dbeddd928273eebe1508e1c208535146ab0057a",
-  "objects": 7048,
-  "meshes": 438,
-  "unique_mesh_polygons": 2811180,
+  "objects": 7055,
+  "meshes": 445,
+  "unique_mesh_polygons": 2821443,
   "trees": 6590,
-  "relocated_trees": 1094,
+  "relocated_trees": 1620,
   "canopy_envelope_margin_m": 2.529,
   "static_mesh_nearest_metres_frame_object": [
     4.319,
@@ -24,7 +24,7 @@
     "01 · 西北门与国旗": 6,
     "02 · 鼎新楼": 9,
     "14 · 乔木 | 清湖、运动场与北苑": 2242,
-    "03 · 清湖、运动场与北苑": 13,
+    "03 · 清湖、运动场与北苑": 17,
     "04 · 敬信楼": 1,
     "05 · 西区沿路细部": 7,
     "14 · 乔木 | 西区沿路细部": 188,
@@ -42,7 +42,7 @@
     "14 · 乔木 | 校界与近景草木": 298,
     "13 · 校界与近景草木": 3,
     "15 · 人物与自行车": 172,
-    "16 · 1.8 路网、门庭、树园与题名": 146,
+    "16 · 1.8 路网、门庭、树园与题名": 148,
     "17 · 实景窗墙与湖岸灯具": 8,
     "18 · 南苑与北门花木": 23,
     "19 · 门厅、水岸与宿舍近景": 16
@@ -82,18 +82,19 @@
   "game_source_sha256": {
     "game/street/willows.txt": "e2f6f4fa49a5641304ada701f9f681b9d4c80dccbece2a21c058844aad5df980",
     "game/world/insc.jpg": "a8c24c106a13694423441e07ba8bfdf757aee7cd60e0010915663170ba4bf065",
-    "game/world/land.jlu": "6631c3b0d416868e533fdf809e95801e53ada9417232c2f39b5444574d272e70",
+    "game/world/land.jlu": "351f7c0e82a477a20277205ac89fefd56316282b3eeaddf9693b22d566a74bdd",
     "tools/align_central.py": "51a39a0b1a8e20ee1d7c13e262d60544155ce4e88622db6fae3148daf4fc7491",
     "tools/align_ding17.py": "7432f15a42cd65ae151b2710a2425c2ccdeee7cd1c9ee3310bf427e0996b20e8",
     "tools/align_dingxin.py": "83def8e2b5e8f49174c3adbbc6c603593d571cbdc0ba83c6e08d2d4927a4a73a",
     "tools/align_dining.py": "12ac6f3b2dd66606b18043a065a6d1a21df9d8373c123bd35c6348bb2b91f04d",
-    "tools/align_dorm18.py": "7ba284e9b7899b992703236a43d848e96ce6ab1883cfd25a48bb6300754851d7",
+    "tools/align_dorm18.py": "e1bd890a1fa1a73f1249b0c21a4926777e1761df88734860de4bdcde96d79418",
     "tools/align_east.py": "2efcc8835130246591388f4b142df21faca311f979facf5cdf2f7fece9732ebc",
     "tools/align_fabric18.py": "73b23cfc771c05145b658e9487a59119df72c51ce3748a71aada4278420c3426",
     "tools/align_garden18.py": "f0620b878120349545c7f19173f064875c1aa9f25268904d40b64bf6f57325ab",
     "tools/align_grade17.py": "fb3fd547c88bfcef1464bf77551f2c4dd71583e659c238d2a5622fbbd0cc9bd2",
+    "tools/align_ground24.py": "9486e8d5b8104bca82bda86ea591983fe03e2f06b00789bf089ad57c84fc5d2f",
     "tools/align_jingxin.py": "59c53541308f6060278f1bdf13256bd8e3be696a2a71ee4583d9457071a7988d",
-    "tools/align_law17.py": "e79f47f5fe3d479ccb1d56aa9217e610065d80efb6bfc9b7f6cb6ce5ddbc8252",
+    "tools/align_law17.py": "d410ad6f6bfb6e90e48cebd7c76fdfe28e2b436ee76506a3768b0864124acbd5",
     "tools/align_lawn.py": "70f1970f3b4f198bc69b4e9e5a84ad5a41da393209daa02d9faa2087d08d45ca",
     "tools/align_legacy.py": "9aced62c56f196e50e4e46197a8ec612fbd7c53b167d57a6c2edf89d678292be",
     "tools/align_lisiguang.py": "78a3caa6f300c006d14d6bc6b182359bc89324dff9f6f2c11e00224bce669db7",
@@ -101,7 +102,7 @@
     "tools/align_north.py": "90a04e48718dbd2c42d5b5fd554bc1e94a6bb7751befc71a3b2f614f67794c27",
     "tools/align_portals18.py": "409bb90c7d135b62725627e578fbac1f4fbfcb67e3c8669c070a84f01db04265",
     "tools/align_qing.py": "120a6a340e0d38f395f90eaa4231f058ade422ee155ed450ea6b8834e90a1d2a",
-    "tools/align_routes.py": "6f4396a8c62da0af7acf45c23842559019b40828267fd5ca3a42a9a206e85c71",
+    "tools/align_routes.py": "7a9e496c7749ca4df64c6ee15aa99175ab9df28688fb52f61858ed8d71e3eb23",
     "tools/align_sports.py": "bbece6a339662ba765a4c3ca75884a114e9a58661ca556bb8ec6627241ec8105",
     "tools/align_teaching.py": "3bd40994737eac6989ae5c6d73053911eb1f9c6c69db3bc269637cc6879033b8",
     "tools/align_walk17.py": "df58a6baacd609bae4e5ec782b3d3361c4ad97df99c91240f631b34099fad017",
@@ -109,15 +110,16 @@
     "tools/finishes18.py": "854ab805bbabfea929119e081127d69ae2d2155aedfb77d93c34067d175ed9c4",
     "tools/nature/trees.raw": "6bb644bde79f0c3bf0fc9ad635cff2ec7355180879593bbc86a63dc4b812af07",
     "tools/paving17.py": "06629f244021e94f6e20df25a19e103c11905120631d80c6a905de38630c39a7",
-    "tools/scene17.py": "4731a0e6efd17a0f735492b99233e5b54d2c8dcfb22f6608b863deb499b41c2d",
+    "tools/scene17.py": "fe6076bba1c49745100c17b7599f34852b77cee996544e37f3e448a497e576aa",
     "tools/signs.py": "9c2ebdef275baf0e031e07ca4a92c62e95ded0a4b7295584c75d467e9f2df02d",
     "tools/streets17.py": "33f646f2470cb6cc875b81acd97b25884a50ecfb23b2962b6e0e6bc5f98bba54",
-    "tools/terrace.py": "e746dac82ea289ba99a4c053b138da721480d13c27f9d104d1c2f0515df4299a",
+    "tools/streets24.py": "eeff02c7746bed2a2dff90c68a1c42edf8678988cbc02c1144d5a64bfb7bbca7",
+    "tools/terrace.py": "c7600bae9e84178ce0314994786c4d0315057f5b41422fafd3f8101695c6177e",
     "tools/typeface/MaShanZheng-Regular.ttf": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
     "tools/weibei.py": "17b306cecda0561a7cce7b21e187663361cd0d0cf7390acfa3e47af536444bba"
   },
-  "tree_layout_sha256": "42fc6c1c1eec8a07506d53fad22d46dd6ce091486b1810eeafff8992c7539df0",
-  "previous_commit": "8c30c1143b05029e25488702303421d916f10579",
+  "tree_layout_sha256": "e293cf831c121312086ed13d72b6383b09c5e1f4e9019f7582aedfa3c5bdc82d",
+  "previous_commit": "2ef6346a54d8ab187f44ebc2868369ca87f532b5",
   "flowering_trees": 23,
   "facade_batches": {
     "DingxinNorth": {
@@ -219,8 +221,38 @@
       "lights": 0
     }
   },
-  "rixin23": {
-    "triangles": 37615,
-    "reference": "https://pic.jlu.edu.cn/_mediafile/tuku/2016/07/07/2nn1icnhm1.jpg"
+  "architecture24": {
+    "日新楼 | 商业中心、立体折线格栅及屋面采光拱": {
+      "triangles": 40277,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/tiles/node293/cf_0/l_0/c_0/tile_0.jpg"
+    },
+    "南苑 · 北侧配套楼 · 平顶围院": {
+      "triangles": 14358,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/tiles/node294/cf_0/l_0/c_0/tile_0.jpg"
+    },
+    "吕振羽楼": {
+      "triangles": 40591,
+      "reference": "https://marx.jlu.edu.cn/info/1069/1580.htm"
+    },
+    "求实路 · 中国银行及东侧红砖附楼": {
+      "triangles": 10096,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/tiles/node291/cf_2/l_0/c_0/tile_0.jpg"
+    },
+    "中心运动场 · 四角门及围网": {
+      "triangles": 6023,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/index.html · node278"
+    },
+    "中心运动场 · 东侧台阶及校徽": {
+      "triangles": 10014,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/index.html · node278"
+    },
+    "中心运动场 · 架空看台及主席台": {
+      "triangles": 16676,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/index.html · node278"
+    },
+    "中心运动场 · 上台步阶": {
+      "triangles": 2052,
+      "reference": "https://map.jlu.edu.cn/sj/qwn/index.html · node278"
+    }
   }
 }

@@ -1,10 +1,10 @@
 {
-  "revision": "2.0",
+  "revision": "2.2",
   "blender": "5.3.1",
   "base_commit": "3dbeddd928273eebe1508e1c208535146ab0057a",
-  "objects": 7032,
-  "meshes": 422,
-  "unique_mesh_polygons": 2784741,
+  "objects": 7048,
+  "meshes": 438,
+  "unique_mesh_polygons": 2817575,
   "trees": 6590,
   "relocated_trees": 1094,
   "canopy_envelope_margin_m": 2.529,
@@ -44,7 +44,8 @@
     "15 · 人物与自行车": 172,
     "16 · 1.8 路网、门庭、树园与题名": 146,
     "17 · 实景窗墙与湖岸灯具": 8,
-    "18 · 南苑与北门花木": 23
+    "18 · 南苑与北门花木": 23,
+    "19 · 门厅、水岸与宿舍近景": 16
   },
   "external_images": [
     "aerial_asphalt_01_Diffuse.jpg",
@@ -116,7 +117,7 @@
     "tools/weibei.py": "17b306cecda0561a7cce7b21e187663361cd0d0cf7390acfa3e47af536444bba"
   },
   "tree_layout_sha256": "42fc6c1c1eec8a07506d53fad22d46dd6ce091486b1810eeafff8992c7539df0",
-  "previous_commit": "e5507e062448cbb0ddc64871e6e04850bacb8645",
+  "previous_commit": "05c897f1b3c0f2c973b887eadbbb7d9439b6a541",
   "flowering_trees": 23,
   "facade_batches": {
     "DingxinNorth": {
@@ -150,6 +151,72 @@
     "Yanhu": {
       "triangles": 6720,
       "lamps": 7
+    }
+  },
+  "details21": {
+    "Beiyuan3": {
+      "triangles": 4016,
+      "lights": 0
+    },
+    "Beiyuan4": {
+      "triangles": 4056,
+      "lights": 0
+    },
+    "EastGate": {
+      "triangles": 3596,
+      "lights": 0
+    },
+    "JingxinDrum": {
+      "triangles": 5544,
+      "lights": 0
+    },
+    "JingxinWing": {
+      "triangles": 4572,
+      "lights": 0
+    },
+    "LibraryEast": {
+      "triangles": 2628,
+      "lights": 0
+    },
+    "LibraryNorth": {
+      "triangles": 3480,
+      "lights": 3
+    },
+    "Mayflower": {
+      "triangles": 9684,
+      "lights": 0
+    },
+    "Nanyuan7": {
+      "triangles": 2200,
+      "lights": 0
+    },
+    "NanyuanApron": {
+      "triangles": 96,
+      "lights": 0
+    },
+    "NanyuanRack": {
+      "triangles": 3632,
+      "lights": 0
+    },
+    "PorticoNorth": {
+      "triangles": 2036,
+      "lights": 0
+    },
+    "PorticoSouth": {
+      "triangles": 2036,
+      "lights": 0
+    },
+    "QinghuBank": {
+      "triangles": 9848,
+      "lights": 0
+    },
+    "QinghuTimber": {
+      "triangles": 4099,
+      "lights": 0
+    },
+    "YanhuBank": {
+      "triangles": 4657,
+      "lights": 0
     }
   }
 }

@@ -12,8 +12,8 @@ BASE='e5507e062448cbb0ddc64871e6e04850bacb8645'
 HASH='6064931eb3a13f292b53e6eb1d809a613ff814256c10c0339c4125c864126ffa'
 
 
-def main():
-    cli=ArgumentParser(description=__doc__)
+def main(base=BASE,digest=HASH,upgrade="source/upgrade20.py",description=__doc__):
+    cli=ArgumentParser(description=description)
     cli.add_argument('--output',type=Path,required=True)
     cli.add_argument('--blender',default=os.environ.get('BLENDER_EXE','blender'))
     args=cli.parse_args()
@@ -25,15 +25,15 @@ def main():
         scene=stage/'JLU.blend'
         def previous(path):
             with (stage/path).open('wb') as f:
-                subprocess.run(['git','show',BASE+':'+path],stdout=f,check=True,cwd=ROOT)
+                subprocess.run(['git','show',base+':'+path],stdout=f,check=True,cwd=ROOT)
         (stage/'docs').mkdir()
         previous('docs/camera.csv')
         previous('docs/validation.json')
         previous('JLU.blend')
         source=stage/'Original.blend'
         scene.rename(source)
-        if sha256(source.read_bytes()).hexdigest()!=HASH:
-            raise ValueError('Unexpected 1.8 base scene')
+        if sha256(source.read_bytes()).hexdigest()!=digest:
+            raise ValueError('Unexpected base scene')
         shutil.copytree(ROOT/'assets',stage/'assets')
         def run(file,*scripts):
             options=[x for relative in scripts for x in ('-P',str(ROOT/relative))]
@@ -41,7 +41,7 @@ def main():
                             '--disable-autoexec','--python-exit-code','1',*options],
                            env=dict(os.environ,JLU_OUTPUT=str(stage)),
                            cwd=ROOT,check=True)
-        run(source,'source/upgrade20.py')
+        run(source,upgrade)
         source.unlink()
         tmp=stage/'Compact.blend'
         subprocess.run(['zstd','-19','-T4',str(scene),'-o',str(tmp)],check=True)

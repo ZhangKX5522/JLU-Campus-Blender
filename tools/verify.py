@@ -43,7 +43,7 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
-if report.get('revision') in ('1.8','2.0'):
+if report.get('revision') in ('1.8','2.0','2.2'):
  assert s['jlu_revision']==report['revision'] and s['jlu_base_commit']==report['base_commit']
  assert len(images)==25 and 'dingxin_banner.png' in images
  for kind in ['granite_tile_03','white_plaster_02','weathered_brown_planks','concrete_wall_004']:
@@ -126,7 +126,7 @@ if report.get('revision') in ('1.8','2.0'):
      assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
  print('PASS / 1.8 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)
 
-if report.get('revision')=='2.0':
+if report.get('revision') in ('2.0','2.2'):
  assert report['previous_commit']==s['jlu_previous_commit']
  batches={o['campus_batch']:o for o in s.objects if o.get('campus_batch')}
  assert set(batches)=={'DingxinNorth','DingxinSouth','GymNorth','GymSouth','Qinghu','Yanhu','TowerNorth','TowerSouth'}
@@ -147,3 +147,24 @@ if report.get('revision')=='2.0':
  assert all(4.19<o.dimensions.z<5.21 and 3.79<o.dimensions.x<4.81 for o in orchard)
  assert sum(o.name.startswith('北门') for o in orchard)==5
  print('PASS / 2.0 architectural batches, 18 lamp centres and 23 flowering trees',flush=True)
+
+if report['revision']=='2.2':
+ parts={o['detail21']:o for o in s.objects if o.get('detail21')}
+ assert set(parts)=={'LibraryNorth','LibraryEast','PorticoNorth','PorticoSouth',
+        'JingxinDrum','JingxinWing','Beiyuan3','Beiyuan4','Nanyuan7','NanyuanRack','NanyuanApron',
+        'QinghuTimber','QinghuBank','YanhuBank','Mayflower','EastGate'}
+ assert report['details21']=={k:{'triangles':len(o.data.loop_triangles),
+        'lights':len(o.get('lamp21',[]))//3} for k,o in parts.items()}
+ assert all(o['reference'].startswith('https://') for o in parts.values())
+ for key,rows in [('LibraryNorth',16),('PorticoSouth',6),('PorticoNorth',6)]:
+  ob=parts[key]
+  panes=[f for f in ob.data.polygons if ob.data.materials[f.material_index].get('kind21')==1]
+  assert len(panes)==rows and all(f.area>1.7 for f in panes)
+ lamps=np.array(parts['LibraryNorth']['lamp21']).reshape(3,3)
+ assert np.allclose(lamps[:,2],8.83) and np.allclose(np.linalg.norm(np.diff(lamps,axis=0),axis=1),3.845)
+ for key in ('Nanyuan7','Beiyuan3','Beiyuan4'):
+  assert parts[key]['window21']>25
+ assert parts['NanyuanRack'].dimensions.z<.54
+ for key in ('QinghuBank','YanhuBank'):
+  assert .63<parts[key].dimensions.z<1.2
+ print('PASS / 2.1–2.2 near views and 28 lobby panes',flush=True)

@@ -1,4 +1,4 @@
-"""Optional Cycles still presets. Load an unmodified 2.0 project for each run."""
+"""Optional Cycles still presets. Load an unmodified 2.x project for each run."""
 from math import cos, sin, pi, radians
 from random import Random
 import os
@@ -227,7 +227,7 @@ def winter():
         name=mat.name
         if name.startswith(('柏油','道路标线','交通黄','沥青路')):continue
         if not any(k in name for k in [
-            '地胶','草皮','草地','羊茅','石材','大理石','花岗岩','砂岩','灰石','压顶','屋面',
+            '立面 · 花岗石','立面 · 分缝','立面 · 退缝','地胶','草皮','草地','羊茅','石材','大理石','花岗岩','砂岩','灰石','压顶','屋面',
             '屋顶','防水','卷材','石帽','檐口','油松针簇','铺','透水','踏面','步道','蓝瓦',
             '跑道','橡胶','红陶','水泥','暖白膜','地坪','绿篱','黄杨','栈道','五色草']):continue
         tree=mat.node_tree
@@ -244,8 +244,8 @@ def winter():
 
 
 def apply(season):
-    if SCENE.get('jlu_revision')!='2.0' or SCENE.get('jlu_season'):
-        raise ValueError('Load a fresh JLU Campus 2.0 file for each preset')
+    if SCENE.get('jlu_revision') not in ('2.0','2.2') or SCENE.get('jlu_season'):
+        raise ValueError('Load a fresh JLU Campus 2.x file for each preset')
     if season!='summer':
         sky(season)
         {'spring':spring,'autumn':autumn,'winter':winter}[season]()

@@ -1,4 +1,4 @@
-"""Run via tools/rebuild17.py with the original 3dbeddd scene loaded.
+"""Run via tools/rebuild18.py with the original 3dbeddd scene loaded.
 
 The game builds and the Blender flight share the same ungraded campus in
 metres. All geometry here is in Blender coordinates unless passed to terrace.
@@ -429,15 +429,15 @@ def wire_mesh():
     tree.links.new(mix.outputs[0],tree.nodes['Material Output'].inputs[0])
 
 def organize():
-    group=bpy.data.collections.new('16 · 1.7 道路、台地与地标')
+    group=bpy.data.collections.new('16 · 1.8 路网、门庭、树园与题名')
     S.collection.children.link(group)
     for o in list(S.collection.objects):
         group.objects.link(o)
         S.collection.objects.unlink(o)
-    S['jlu_revision']='1.7'
+    S['jlu_revision']='1.8'
     S['jlu_base_commit']='3dbeddd928273eebe1508e1c208535146ab0057a'
     info=bpy.data.texts['00 • 使用说明.txt']
-    info.from_string(info.as_string().replace('中文均为几何字形','楼名转为几何，横幅使用独立贴图')+'\n\n1.7　地标、路网和高程使用游戏同版几何。新的分区网格在集合 16，已随地形修正摄影机高度。\n详见 docs/Revision17.md。')
+    info.from_string(info.as_string().replace('中文均为几何字形','楼名转为几何，横幅使用独立贴图')+'\n\n1.8　地标、路网、门厅与宿舍题字使用游戏同版几何。新的分区网格在集合 16，已随地形修正摄影机高度。\n详见 docs/Revision18.md。')
     bpy.data.orphans_purge(do_recursive=True)
     bpy.context.view_layer.update()
     for im in bpy.data.images:
@@ -486,7 +486,7 @@ def check_canopies(path):
 
 def game_sources():
     import scene17
-    scripts=['scene17','signs','court_layout','weibei','paving17','streets17','terrace']
+    scripts=['scene17','signs','court_layout','weibei','paving17','streets17','terrace','finishes18']
     files=['tools/'+s+'.py' for s in scripts+['align_'+k for k in scene17.REVISIONS]]
     files+=['game/world/land.jlu','game/world/insc.jpg','tools/nature/trees.raw',
             'game/street/willows.txt','tools/typeface/MaShanZheng-Regular.ttf']
@@ -495,7 +495,7 @@ def game_sources():
 def save(path,relocated):
     nearest=clearance(path)
     report={
-        'revision':'1.7','blender':bpy.app.version_string,
+        'revision':'1.8','blender':bpy.app.version_string,
         'base_commit':S['jlu_base_commit'],'objects':len(S.objects),'meshes':len(bpy.data.meshes),
         'unique_mesh_polygons':sum(len(m.polygons) for m in bpy.data.meshes),
         'trees':sum(o.name.startswith('树 · ') for o in S.objects),
@@ -510,7 +510,7 @@ def save(path,relocated):
         'game_source_sha256':game_sources(),
         'tree_layout_sha256':hashlib.sha256((ROOT/'assets/trees17.raw').read_bytes()).hexdigest(),
     }
-    assert len(report['external_images'])==13,report['external_images']
+    assert len(report['external_images'])==25,report['external_images']
     (DOCS/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     bpy.context.preferences.filepaths.save_version=0
     S.frame_set(1)
@@ -533,6 +533,8 @@ def run():
     banners()
     water()
     surface_materials()
+    import finishing
+    finishing.apply(ROOT/"assets")
     wire_mesh()
     organize()
     save(path,moved)

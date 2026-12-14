@@ -43,9 +43,25 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
-if report.get('revision')=='1.7':
- assert s['jlu_revision']=='1.7' and s['jlu_base_commit']==report['base_commit']
- assert len(images)==13 and 'dingxin_banner.png' in images
+if report.get('revision')=='1.8':
+ assert s['jlu_revision']=='1.8' and s['jlu_base_commit']==report['base_commit']
+ assert len(images)==25 and 'dingxin_banner.png' in images
+ for kind in ['granite_tile_03','white_plaster_02','weathered_brown_planks','concrete_wall_004']:
+  assert bpy.data.node_groups['1.8 · '+kind].users>0
+  for channel in ['diff','nor_gl','rough']:
+   assert f'{kind}_{channel}_1k.jpg' in images
+ # Slope strips can inherit unused material slots when splitting a mesh.
+ halls=[]
+ for o in s.objects:
+  if o.type!='MESH':continue
+  slot=o.data.materials.find('公寓 · 铜字')
+  if slot>=0 and any(f.material_index==slot for f in o.data.polygons):halls.append(o)
+ names={g+'苑'+n+'公寓' for g,num in [('北',4),('南',9),('文',9)] for n in '一二三四五六七八九'[:num]}
+ assert len(halls)==41 and {o.name.split(' · ')[0] for o in halls}==names,[o.name for o in halls]
+ for p in ['南清湖 · 清湖题石','晏湖 · 晏湖题石','鼎新 · 油松层枝','鼎新 · 细叶乔木',
+           '敬信楼 · 北侧教育中心','王湘浩楼 · 东侧报告厅','校园 · 屋面泛水','唐敖庆楼 | 窗间']:
+  assert any(o.type=='MESH' and o.name.startswith(p) and len(o.data.polygons)>0 for o in s.objects),p
+ print('PASS / 22 residences, 41 entrances, lake stones, gardens and four photo materials',flush=True)
  assert report['canopy_envelope_margin_m']>=1.2 and report['static_hits_under_44cm']==0
  assert 'tools/scene17.py' in report['game_source_sha256']
  import hashlib
@@ -108,4 +124,4 @@ if report.get('revision')=='1.7':
      assert ok and pt.z>z-.16,p
      material=ob.data.materials[ob.data.polygons[index].material_index].name
      assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
- print('PASS / 1.7 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)
+ print('PASS / 1.8 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)

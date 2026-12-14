@@ -1,6 +1,6 @@
 # 参考资料与重建边界
 
-本页保留原始工程的主要依据。1.7 更新的校园高差、道路、入口和广场见[本版修订说明](Revision17.md)，其中列出实景、校图和估算范围。
+[1.8 版资料](Revision18.md)涵盖公寓门牌、两处湖石、敬信与王湘浩入口、鼎新树池和唐敖庆楼。1.7 更新的校园高差、道路、入口和广场见[1.7 修订说明](Revision17.md)，其中列出实景、校图和估算范围。
 
 ## 范围和坐标
 
@@ -32,6 +32,10 @@
 | [Aerial Asphalt 01](https://polyhaven.com/a/aerial_asphalt_01) | Rob Tuytel | 车行道 |
 | [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) | Rob Tuytel | 主干和树皮 |
 | [Brick Wall 001](https://polyhaven.com/a/brick_wall_001) | Dimitrios Savva、Rob Tuytel | 砖墙色差与接缝 |
+| [Granite Tile 03](https://polyhaven.com/a/granite_tile_03) | Charlotte Baglioni | 石材板面、柱脚和门框 |
+| [White Plaster 02](https://polyhaven.com/a/white_plaster_02) | Rob Tuytel | 浅色涂料、砂浆与水刷石 |
+| [Concrete Wall 004](https://polyhaven.com/a/concrete_wall_004) | Charlotte Baglioni、Dario Barresi | 混凝土墙体、屋面与勒脚 |
+| [Weathered Brown Planks](https://polyhaven.com/a/weathered_brown_planks) | Dimitrios Savva、Rico Cilliers | 栈道、环凳和木饰面 |
 
 钢琴、环境声音效及署名要求见[配乐说明](Score.md)。校内人群和车辆为程序化配景。
 

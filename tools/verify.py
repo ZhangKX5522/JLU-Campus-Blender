@@ -43,3 +43,69 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
+if report.get('revision')=='1.7':
+ assert s['jlu_revision']=='1.7' and s['jlu_base_commit']==report['base_commit']
+ assert len(images)==13 and 'dingxin_banner.png' in images
+ assert report['canopy_envelope_margin_m']>=1.2 and report['static_hits_under_44cm']==0
+ assert 'tools/scene17.py' in report['game_source_sha256']
+ import hashlib
+ assert hashlib.sha256((root/'assets/trees17.raw').read_bytes()).hexdigest()==report['tree_layout_sha256']
+ assert len([o for o in s.objects if o.name.startswith('树 · ')])==report['trees']
+ shots=json.loads((root/'docs/sightlines.json').read_text(encoding='utf8'))
+ assert len(shots)==24
+ aliases={'国旗':'五星红旗','鼎新楼':'鼎新','操场':'中心体育场','校名石':'吉大校名石',
+          '东门':'前进大街','东门回望':'前进大街','东门题名石':'前进大街','清湖':'清湖南岸'}
+ for shot in shots:
+  target=aliases.get(shot['title'],shot['title'])
+  assert any(k.startswith(target) and n>0 for k,n in shot['first_mesh'].items()),shot
+  assert all(0<x<1 for x in shot['sensor_uv']),shot
+ # Read the saved animation channels independently of the authoring scripts.
+ def curves(owner):
+  ad=owner.animation_data
+  return ad.action.layers[0].strips[0].channelbag(ad.action_slot).fcurves
+ for owner,key,col in [(s.camera,'location',2),(s.camera.data,'lens',7)]:
+  for curve in curves(owner):
+   if curve.data_path!=key:continue
+   xy=np.array([p.co[:] for p in curve.keyframe_points])[1:-2]
+   assert len(xy)==3744 and np.max(abs(xy[:,0]-path[:,0]))<.001
+   assert np.max(abs(xy[:,1]-path[:,col+curve.array_index]))<.001
+ for name in ['明志路 · 球场石阶','校园路网 · 人行道与下沉式过街口',
+              '清湖桥 · 北池跌水','鼎新 · 南北横幅印字','鼎新门廊 · 双弧车行坡面',
+              '法学楼 · 东门西馆和南门踏步']:
+  assert len(s.objects[name].data.polygons)>0,name
+ def heights(ob):
+  return np.unique([round((ob.matrix_world@v.co).z,3) for v in ob.data.vertices])
+ steps=heights(s.objects['鼎新门廊 · 踏步与平台'])
+ ramp=heights(s.objects['鼎新门廊 · 双弧车行坡面'])
+ assert len(steps)>=22 and len(ramp)>=70 and abs(steps[-1]-ramp[-1])<.001
+ assert abs(ramp[0]-report['grade']['crest_m']-.075)<.002
+ stone=s.objects['明志路 · 球场石阶']
+ treads=[f for f in stone.data.polygons if f.normal.z>.999 and stone.data.materials[f.material_index].name.startswith('火烧花岗岩 · 球场')]
+ assert len(treads)>=4*3*report['grade']['risers_per_entry']
+ assert abs(max(f.center.z for f in treads)-report['grade']['court_m']-.074)<.002
+ assert len(curves(bpy.data.materials["清湖桥 · 溢流"].node_tree))==3
+ for i in range(4):
+  pump=s.objects['五月花 · 水柱 %d'%i]
+  assert np.ptp([p.co.y for p in curves(pump)[0].keyframe_points])>.2
+ # Cast from ankle height to catch any turf cutting through the paved
+ # approaches, without counting tree crowns or the gallery overhang.
+ import math
+ from mathutils import Vector
+ s.frame_set(1)
+ graph=bpy.context.evaluated_depsgraph_get()
+ for x,y,angle,z,boxes in [
+  (0.,0.,0.,report['grade']['crest_m'],[(-63,63,258,314),(-132,-112,221,227)]),
+  (-902.6,795.2,171.,0.,[(-71,-22,-18,2),(-24,5,-64,-49),(-68,-62,-86,-20)]),
+  (-606.08,953.97,-100.,0.,[(-26,28,-40,-23),(-3,3,20,45)]),
+ ]:
+  c=math.cos(math.radians(angle))
+  t=math.sin(math.radians(angle))
+  for a,b,m,n in boxes:
+   for i in np.linspace(a,b,11):
+    for j in np.linspace(m,n,9):
+     p=Vector((x+c*i-t*j,y+t*i+c*j,z+.34))
+     ok,pt,_,index,ob,_=s.ray_cast(graph,p,(0.,0.,-1.),distance=1.8)
+     assert ok and pt.z>z-.16,p
+     material=ob.data.materials[ob.data.polygons[index].material_index].name
+     assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
+ print('PASS / 1.7 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)

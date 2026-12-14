@@ -19,6 +19,7 @@
 授权范围按内容区分。场景、打包文件或混合资源中包含的第三方内容仍适用其原有条款。
 
 - [建模参考与素材表](docs/References.md)列出 Poly Haven 的 CC0 天空和表面纹理。校名题字、校徽和其他标志的权利归相应权利人。
+- 楼名几何用到[马善政毛笔体](LICENSES/MaShanZheng.txt)，鼎新楼的标语图像和花坛字模用到 [Noto Sans SC](LICENSES/notosanssc.txt)。两种字体均按 SIL Open Font License 1.1 发布。本仓库只保存生成的几何、字模或图像，无需安装字体即可渲染。
 - [配乐说明](docs/Score.md)记录了 Alexander Holm 的 Salamander Grand Piano v3 钢琴采样、CC BY 3.0 许可和混音处理。
 
 上述原创代码、模型和美术的授权不延伸至音乐、音效、外部参考照片或校方标识。项目为个人制作的非官方校园重建作品。

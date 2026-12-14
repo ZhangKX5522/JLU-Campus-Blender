@@ -1,10 +1,10 @@
 {
-  "revision": "1.8",
+  "revision": "2.0",
   "blender": "5.3.1",
   "base_commit": "3dbeddd928273eebe1508e1c208535146ab0057a",
-  "objects": 7001,
-  "meshes": 414,
-  "unique_mesh_polygons": 2759704,
+  "objects": 7032,
+  "meshes": 422,
+  "unique_mesh_polygons": 2784741,
   "trees": 6590,
   "relocated_trees": 1094,
   "canopy_envelope_margin_m": 2.529,
@@ -42,7 +42,9 @@
     "14 · 乔木 | 校界与近景草木": 298,
     "13 · 校界与近景草木": 3,
     "15 · 人物与自行车": 172,
-    "16 · 1.8 路网、门庭、树园与题名": 146
+    "16 · 1.8 路网、门庭、树园与题名": 146,
+    "17 · 实景窗墙与湖岸灯具": 8,
+    "18 · 南苑与北门花木": 23
   },
   "external_images": [
     "aerial_asphalt_01_Diffuse.jpg",
@@ -113,5 +115,41 @@
     "tools/typeface/MaShanZheng-Regular.ttf": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
     "tools/weibei.py": "17b306cecda0561a7cce7b21e187663361cd0d0cf7390acfa3e47af536444bba"
   },
-  "tree_layout_sha256": "42fc6c1c1eec8a07506d53fad22d46dd6ce091486b1810eeafff8992c7539df0"
+  "tree_layout_sha256": "42fc6c1c1eec8a07506d53fad22d46dd6ce091486b1810eeafff8992c7539df0",
+  "previous_commit": "e5507e062448cbb0ddc64871e6e04850bacb8645",
+  "flowering_trees": 23,
+  "facade_batches": {
+    "DingxinNorth": {
+      "triangles": 11832,
+      "lamps": 0
+    },
+    "DingxinSouth": {
+      "triangles": 16800,
+      "lamps": 0
+    },
+    "GymNorth": {
+      "triangles": 1560,
+      "lamps": 0
+    },
+    "GymSouth": {
+      "triangles": 1560,
+      "lamps": 0
+    },
+    "Qinghu": {
+      "triangles": 3146,
+      "lamps": 11
+    },
+    "TowerNorth": {
+      "triangles": 5330,
+      "lamps": 0
+    },
+    "TowerSouth": {
+      "triangles": 5330,
+      "lamps": 0
+    },
+    "Yanhu": {
+      "triangles": 6720,
+      "lamps": 7
+    }
+  }
 }

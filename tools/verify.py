@@ -43,8 +43,8 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
-if report.get('revision')=='1.8':
- assert s['jlu_revision']=='1.8' and s['jlu_base_commit']==report['base_commit']
+if report.get('revision') in ('1.8','2.0'):
+ assert s['jlu_revision']==report['revision'] and s['jlu_base_commit']==report['base_commit']
  assert len(images)==25 and 'dingxin_banner.png' in images
  for kind in ['granite_tile_03','white_plaster_02','weathered_brown_planks','concrete_wall_004']:
   assert bpy.data.node_groups['1.8 · '+kind].users>0
@@ -125,3 +125,25 @@ if report.get('revision')=='1.8':
      material=ob.data.materials[ob.data.polygons[index].material_index].name
      assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
  print('PASS / 1.8 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)
+
+if report.get('revision')=='2.0':
+ assert report['previous_commit']==s['jlu_previous_commit']
+ batches={o['campus_batch']:o for o in s.objects if o.get('campus_batch')}
+ assert set(batches)=={'DingxinNorth','DingxinSouth','GymNorth','GymSouth','Qinghu','Yanhu','TowerNorth','TowerSouth'}
+ assert {name:{'triangles':len(o.data.loop_triangles),'lamps':len(o.get('campus_lamps',[]))//3}
+         for name,o in batches.items()}==report['facade_batches']
+ for name in ['TowerNorth','TowerSouth']:
+  shell=batches[name].data
+  glass=[f for f in shell.polygons if '镀膜玻璃' in shell.materials[f.material_index].name]
+  assert len(glass)==49 and len({round(f.center.x,2) for f in glass})==7
+ for name,count in [('Qinghu',11),('Yanhu',7)]:
+  shade=batches[name].data
+  assert any(m.get('campus_lens') for m in shade.materials)
+  centres=np.asarray(batches[name]['campus_lamps']).reshape(-1,3)
+  assert len(centres)==count and np.isfinite(centres).all()
+  assert np.all((centres[:,2]>.52)&(centres[:,2]<3.1))
+ orchard=[o for o in s.objects if o.get('campus_orchard')]
+ assert len(orchard)==report['flowering_trees']==23
+ assert all(4.19<o.dimensions.z<5.21 and 3.79<o.dimensions.x<4.81 for o in orchard)
+ assert sum(o.name.startswith('北门') for o in orchard)==5
+ print('PASS / 2.0 architectural batches, 18 lamp centres and 23 flowering trees',flush=True)

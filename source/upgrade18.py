@@ -491,6 +491,8 @@ def game_sources():
     if 'garden25' in scene17.REVISIONS:scripts.extend(('garden25','beiyuan25','yifu25'))
     if (GAME/'tools/paving26.py').is_file():
         scripts.extend(('plots26','paving26','roads26'))
+    if (GAME/'tools/perimeter27.py').is_file():
+        scripts.extend(('perimeter27','sites27','siteplan27','nanyuan27','joints27','aprons27'))
     files=['tools/'+s+'.py' for s in scripts+['align_'+k for k in scene17.REVISIONS]]
     files+=['game/world/land.jlu','game/world/insc.jpg','tools/nature/trees.raw',
             'game/street/willows.txt','tools/typeface/MaShanZheng-Regular.ttf']

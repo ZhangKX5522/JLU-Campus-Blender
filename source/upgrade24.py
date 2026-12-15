@@ -32,10 +32,12 @@ def run(version='2.4',previous=BASE):
     info=bpy.data.texts['00 • 使用说明.txt']
     info.from_string(info.as_string().replace('JLU Campus 2.3','JLU Campus '+version,1)+
         '\n2.4　求实路、文苑路、运动场及周边建筑。实景依据见 docs/Revision24.md。')
-    if version in ('2.5','2.6'):
+    if version in ('2.5','2.6','2.7'):
         info.from_string(info.as_string()+'\n2.5　求实路东段、北苑三四舍前庭、北门至逸夫图书馆。依据见 docs/Revision25.md。')
-    if version=='2.6':
+    if version in ('2.6','2.7'):
         info.from_string(info.as_string()+'\n2.6　林荫路、体育馆与湖畔广场、教学楼铺地、南苑门向及匡王通路。详见 docs/Revision26.md。')
+    if version=='2.7':
+        info.from_string(info.as_string()+'\n2.7　中心体育馆东侧花园、南苑广场、鼎新大讲堂及校园边界。详见 docs/Revision27.md。')
     bpy.data.orphans_purge(do_recursive=True)
     bpy.context.view_layer.update()
     docs=OUTPUT/'docs'

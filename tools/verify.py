@@ -43,7 +43,7 @@ for f in [1,18,121,243,602,833,921,1041,1419,1939,2157,2323,2855,3443,3721,3744]
 assert np.ptp(water)>.01 and np.ptp(tip)>.12 and abs(tip[0]-tip[2])<.0001
 bpy.ops.file.report_missing_files()
 print('PASS / moved project / linked images, geometry, one camera, timing, flag and waves / no rendering',flush=True)
-if report.get('revision') in ('1.8','2.0','2.2','2.3','2.4','2.5'):
+if report.get('revision') in ('1.8','2.0','2.2','2.3','2.4','2.5','2.6'):
  assert s['jlu_revision']==report['revision'] and s['jlu_base_commit']==report['base_commit']
  assert len(images)==25 and 'dingxin_banner.png' in images
  for kind in ['granite_tile_03','white_plaster_02','weathered_brown_planks','concrete_wall_004']:
@@ -57,11 +57,12 @@ if report.get('revision') in ('1.8','2.0','2.2','2.3','2.4','2.5'):
   slot=o.data.materials.find('公寓 · 铜字')
   if slot>=0 and any(f.material_index==slot for f in o.data.polygons):halls.append(o)
  names={g+'苑'+n+'公寓' for g,num in [('北',4),('南',9),('文',9)] for n in '一二三四五六七八九'[:num]}
- assert len(halls)==41 and {o.name.split(' · ')[0] for o in halls}==names,[o.name for o in halls]
+ count=22 if report['revision']=='2.6' else 41
+ assert len(halls)==count and {o.name.split(' · ')[0] for o in halls}==names,[o.name for o in halls]
  for p in ['南清湖 · 清湖题石','晏湖 · 晏湖题石','鼎新 · 油松层枝','鼎新 · 细叶乔木',
            '敬信楼 · 北侧教育中心','王湘浩楼 · 东侧报告厅','校园 · 屋面泛水','唐敖庆楼 | 窗间']:
   assert any(o.type=='MESH' and o.name.startswith(p) and len(o.data.polygons)>0 for o in s.objects),p
- print('PASS / 22 residences, 41 entrances, lake stones, gardens and four photo materials',flush=True)
+ print(f'PASS / 22 residences, {count} entrances, lake stones, gardens and four photo materials',flush=True)
  assert report['canopy_envelope_margin_m']>=1.2 and report['static_hits_under_44cm']==0
  assert 'tools/scene17.py' in report['game_source_sha256']
  import hashlib
@@ -110,11 +111,11 @@ if report.get('revision') in ('1.8','2.0','2.2','2.3','2.4','2.5'):
  s.frame_set(1)
  graph=bpy.context.evaluated_depsgraph_get()
  # Match both plazas to the realigned road edges in 2.4.
- yifu=[(-24,5,-53,-49),(-68,-62,-54,-20)] if report['revision'] in ('2.4','2.5') else [(-24,5,-64,-49),(-68,-62,-86,-20)]
+ yifu=[(-24,5,-53,-49),(-68,-62,-54,-20)] if report['revision'] in ('2.4','2.5','2.6') else [(-24,5,-64,-49),(-68,-62,-86,-20)]
  for x,y,angle,z,boxes in [
   (0.,0.,0.,report['grade']['crest_m'],[(-63,63,258,314),(-132,-112,221,227)]),
   (-902.6,795.2,171.,0.,[(-71,-22,-18,2),*yifu]),
-  (-606.08,953.97,-100.,0.,[(-26,28,-40,-23),(-3,3,20,32 if report['revision'] in ('2.4','2.5') else 45)]),
+  (-606.08,953.97,-100.,0.,[(-26,28,-40,-23),(-3,3,20,32 if report['revision'] in ('2.4','2.5','2.6') else 45)]),
  ]:
   c=math.cos(math.radians(angle))
   t=math.sin(math.radians(angle))
@@ -128,7 +129,7 @@ if report.get('revision') in ('1.8','2.0','2.2','2.3','2.4','2.5'):
      assert material.startswith(('广场 ·','东区步道 ·','灰石压顶','防水卷材','路缘 ·','火烧花岗岩','红陶步道')),(p,material)
  print('PASS / 1.8 grade, drives, 693 plaza rays, portals, fountain and 3744 camera keys',flush=True)
 
-if report.get('revision') in ('2.0','2.2','2.3','2.4','2.5'):
+if report.get('revision') in ('2.0','2.2','2.3','2.4','2.5','2.6'):
  assert report['previous_commit']==s['jlu_previous_commit']
  batches={o['campus_batch']:o for o in s.objects if o.get('campus_batch')}
  assert set(batches)=={'DingxinNorth','DingxinSouth','GymNorth','GymSouth','Qinghu','Yanhu','TowerNorth','TowerSouth'}
@@ -150,7 +151,7 @@ if report.get('revision') in ('2.0','2.2','2.3','2.4','2.5'):
  assert sum(o.name.startswith('北门') for o in orchard)==5
  print('PASS / 2.0 architectural batches, 18 lamp centres and 23 flowering trees',flush=True)
 
-if report['revision'] in ('2.2','2.3','2.4','2.5'):
+if report['revision'] in ('2.2','2.3','2.4','2.5','2.6'):
  parts={o['detail21']:o for o in s.objects if o.get('detail21')}
  assert set(parts)=={'LibraryNorth','LibraryEast','PorticoNorth','PorticoSouth',
         'JingxinDrum','JingxinWing','Beiyuan3','Beiyuan4','Nanyuan7','NanyuanRack','NanyuanApron',
@@ -187,7 +188,7 @@ if report['revision']=='2.3':
  assert max(p.center.z for p in name)>20.
  print('PASS / Rixin 2.3, both screens, folded fins and high vertical lettering',flush=True)
 
-if report['revision'] in ('2.4','2.5'):
+if report['revision'] in ('2.4','2.5','2.6'):
  parts=report['architecture24']
  assert len(parts)==8
  for key,item in parts.items():
@@ -203,7 +204,7 @@ if report['revision'] in ('2.4','2.5'):
   assert len(s.objects[x].data.polygons)>8
  print('PASS / Qiushi Road buildings, four stadium meshes and surveyed forecourts',flush=True)
 
-if report['revision']=='2.5':
+if report['revision'] in ('2.5','2.6'):
  # At Dingxin the ground rises almost 8 m above the library road.
  road='校园路网 · 变宽沥青路与退让路口'
  for prefix,points in [
@@ -217,3 +218,15 @@ if report['revision']=='2.5':
    hit=s.ray_cast(graph,(x,y,8.),(0.,0.,-1.),distance=16.)
    assert hit[0] and hit[4].name.startswith(prefix),(x,y,hit[4])
  print('PASS / 2.5 junctions, Beiyuan paving, north gate and Yifu entrance',flush=True)
+
+if report['revision']=='2.6':
+ courts=[o for o in s.objects if o.name.startswith('院落 · ') and '随坡' not in o.name]
+ assert len(courts)==15
+ assert all(o.type=='MESH' and len(o.data.polygons)>24 for o in courts)
+ for x,y in [(-659.14,1161.73),(-649.76,1215.)]:
+  hit=s.ray_cast(graph,(x,y,2.),(0.,0.,-1.),distance=4.)
+  assert hit[0] and hit[4].name.startswith('校园路网 · 变宽'),(x,y,hit[4])
+ for x,y in [(154,612),(144,701),(138,756)]:
+  hit=s.ray_cast(graph,(x,y,3.),(0.,0.,-1.),distance=5.)
+  assert hit[0] and hit[4].name.startswith('院落 · 宋治平'),(x,y,hit[4])
+ print('PASS / 2.6 courts, west bank, nine residence entrances and north-south road',flush=True)

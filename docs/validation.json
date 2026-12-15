@@ -1,12 +1,12 @@
 {
-  "revision": "2.5",
+  "revision": "2.6",
   "blender": "5.3.1",
   "base_commit": "3dbeddd928273eebe1508e1c208535146ab0057a",
-  "objects": 7059,
-  "meshes": 449,
-  "unique_mesh_polygons": 2805796,
+  "objects": 7058,
+  "meshes": 448,
+  "unique_mesh_polygons": 2828731,
   "trees": 6590,
-  "relocated_trees": 1743,
+  "relocated_trees": 1903,
   "canopy_envelope_margin_m": 2.529,
   "static_mesh_nearest_metres_frame_object": [
     4.319,
@@ -42,7 +42,7 @@
     "14 · 乔木 | 校界与近景草木": 298,
     "13 · 校界与近景草木": 2,
     "15 · 人物与自行车": 172,
-    "16 · 1.8 路网、门庭、树园与题名": 153,
+    "16 · 1.8 路网、门庭、树园与题名": 152,
     "17 · 实景窗墙与湖岸灯具": 8,
     "18 · 南苑与北门花木": 23,
     "19 · 门厅、水岸与宿舍近景": 16
@@ -82,13 +82,13 @@
   "game_source_sha256": {
     "game/street/willows.txt": "e2f6f4fa49a5641304ada701f9f681b9d4c80dccbece2a21c058844aad5df980",
     "game/world/insc.jpg": "a8c24c106a13694423441e07ba8bfdf757aee7cd60e0010915663170ba4bf065",
-    "game/world/land.jlu": "8a5b3aa2eeba8a4b0a882a76239341c71e7fc81704d8917aa0c273c03a719fc3",
+    "game/world/land.jlu": "61a589a9cfc63fac075c468e0d9b3daa23ff876c8b3a90c9bf8aba471897c940",
     "tools/align_beiyuan25.py": "cf425c3a064f70363afd3a4d7fde73bc4d27d7c943e4ce30ba64997186fc4431",
     "tools/align_central.py": "51a39a0b1a8e20ee1d7c13e262d60544155ce4e88622db6fae3148daf4fc7491",
     "tools/align_ding17.py": "7432f15a42cd65ae151b2710a2425c2ccdeee7cd1c9ee3310bf427e0996b20e8",
     "tools/align_dingxin.py": "83def8e2b5e8f49174c3adbbc6c603593d571cbdc0ba83c6e08d2d4927a4a73a",
     "tools/align_dining.py": "12ac6f3b2dd66606b18043a065a6d1a21df9d8373c123bd35c6348bb2b91f04d",
-    "tools/align_dorm18.py": "e1bd890a1fa1a73f1249b0c21a4926777e1761df88734860de4bdcde96d79418",
+    "tools/align_dorm18.py": "ce2e30fc27db8fd1a776d62bfc889fdbce70b092f3f4111cf0a904cba4c90e85",
     "tools/align_east.py": "2efcc8835130246591388f4b142df21faca311f979facf5cdf2f7fece9732ebc",
     "tools/align_fabric18.py": "73b23cfc771c05145b658e9487a59119df72c51ce3748a71aada4278420c3426",
     "tools/align_garden18.py": "f0620b878120349545c7f19173f064875c1aa9f25268904d40b64bf6f57325ab",
@@ -104,16 +104,19 @@
     "tools/align_north.py": "121e5f90c3be9dee01ddbbfc71fb69e2ea5cc9a0849663f414e1bdec14c1a4bb",
     "tools/align_portals18.py": "409bb90c7d135b62725627e578fbac1f4fbfcb67e3c8669c070a84f01db04265",
     "tools/align_qing.py": "120a6a340e0d38f395f90eaa4231f058ade422ee155ed450ea6b8834e90a1d2a",
-    "tools/align_routes.py": "3663700d04f713ca286e024a0cc7d4428b7a8f07cd90c2319817c36a66e8e856",
+    "tools/align_routes.py": "afbc33d03837f5b3b66e187a27a31b4209192cd7384bf1f328f87e45f3dd63ca",
     "tools/align_sports.py": "bbece6a339662ba765a4c3ca75884a114e9a58661ca556bb8ec6627241ec8105",
     "tools/align_teaching.py": "3bd40994737eac6989ae5c6d73053911eb1f9c6c69db3bc269637cc6879033b8",
-    "tools/align_walk17.py": "8f592b7a10c441e9c68cce3f48441f40eed65170abdd1afd0aa77436a3ddc52e",
+    "tools/align_walk17.py": "0756ae93f9df5a549571cfcec67a2267d15c8cb657eb5260cfa7db2fdffdec57",
     "tools/beiyuan25.py": "403ad20cb9dcfa8b27f84d54c575db9e1fea98618e881f014d57492225f63daf",
     "tools/court_layout.py": "ad6aedf9661c4fbb438a5d42da4813670eeecab743cc6eef64cbf4953099d6f8",
     "tools/finishes18.py": "854ab805bbabfea929119e081127d69ae2d2155aedfb77d93c34067d175ed9c4",
     "tools/garden25.py": "96158791338172b8e067eabd6c2a518e69a57b09043cf9601d17525d2ee5a9c6",
     "tools/nature/trees.raw": "6bb644bde79f0c3bf0fc9ad635cff2ec7355180879593bbc86a63dc4b812af07",
-    "tools/paving17.py": "68d0d7b94d683161275039d2678d25765dd6695275fe13b485b8fca51f68f948",
+    "tools/paving17.py": "9f94a08970e63ac6d3c78cc96f1a9b853625d9daedb34283532f8003c02a4287",
+    "tools/paving26.py": "1c7fcb285da1fd038400da18a35f5cc6de4aac9e65be1f8c4e4baad666ba7f83",
+    "tools/plots26.py": "b2f9aa40d013e8fc86636cd2887f32e6d3c8c3fa370b769cd2f9f4895ba50409",
+    "tools/roads26.py": "33dee0dd7202bb12d8a0ad7bc07cc82c7ee9bd3197378f92c2e194579f323583",
     "tools/scene17.py": "0ac4b527aa0ccc989c11c9c01647ba53c1318605134e3a9f35ddb6159bb034c8",
     "tools/signs.py": "9c2ebdef275baf0e031e07ca4a92c62e95ded0a4b7295584c75d467e9f2df02d",
     "tools/streets17.py": "33f646f2470cb6cc875b81acd97b25884a50ecfb23b2962b6e0e6bc5f98bba54",
@@ -123,8 +126,8 @@
     "tools/weibei.py": "17b306cecda0561a7cce7b21e187663361cd0d0cf7390acfa3e47af536444bba",
     "tools/yifu25.py": "8d2cb474987937ac3f3a8fe38d93ae138f0dfc17aba29a6057536e6a71f76a9c"
   },
-  "tree_layout_sha256": "2ebb43cf23b71e475533330e3e14d0d30d4795ed4c97d2e9aa0ee96b308c337a",
-  "previous_commit": "ca924b631b4cb56b46089a0a363e1db7aa5bf0a2",
+  "tree_layout_sha256": "77d1c269948cd4ed6d63356a6261bb898d8013c9c719eca80b4961047d019a56",
+  "previous_commit": "f10140bbc8849c3979f24ce4071ec45dfec35f91",
   "flowering_trees": 23,
   "facade_batches": {
     "DingxinNorth": {
@@ -198,7 +201,7 @@
       "lights": 0
     },
     "NanyuanApron": {
-      "triangles": 96,
+      "triangles": 16,
       "lights": 0
     },
     "NanyuanRack": {

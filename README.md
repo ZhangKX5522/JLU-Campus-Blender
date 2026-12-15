@@ -1,10 +1,12 @@
 # JLU Campus　吉林大学中心校区
 
-**场景 2.5　／　Blender 5.3.1　／　156 秒连续航拍　／　24 fps　／　3840 × 1744**
+**场景 2.6　／　Blender 5.3.1　／　156 秒连续航拍　／　24 fps　／　3840 × 1744**
 
 从西北门进入，在鼎新楼前掠过国旗。镜头升至运动场上空，转向清湖，沿宋治平体育馆的临水立面飞到敬信楼。经过南苑与日新楼，绕行东区教学楼群，下降到五月花广场喷泉上方，最后从东门回望林荫道与校园。
 
-[主场景](JLU.blend) · [2.5 求实路东段、北苑与北门](docs/Revision25.md) · [2.4 求实路、日新楼与中心运动场](docs/Revision24.md) · [2.3 日新楼实拍对照与重建](docs/Revision23.md) · [2.1 与 2.2 近景、摄影与重建](docs/Revision21.md) · [2.0 四季预设](docs/Revision20.md) · [建模程序](source/) · [Windows 渲染说明](docs/Windows.md) · [参考资料](docs/References.md) · [授权与署名](LICENSING.md)
+[主场景](JLU.blend) · [2.6 林荫道与清湖西岸](docs/Revision26.md) · [2.5 求实路东段、北苑与北门](docs/Revision25.md) · [2.4 求实路、日新楼与中心运动场](docs/Revision24.md) · [2.3 日新楼实拍对照与重建](docs/Revision23.md) · [2.1 与 2.2 近景、摄影与重建](docs/Revision21.md) · [2.0 四季预设](docs/Revision20.md) · [建模程序](source/) · [Windows 渲染说明](docs/Windows.md) · [参考资料](docs/References.md) · [授权与署名](LICENSING.md)
+
+2.6 版在明志路、清湖路、图强路、中心运动场东侧和清湖西岸分段调整树高。宋治平体育馆东侧改为步行广场，湖畔餐厅及教学楼周边增铺砖石，南苑九栋公寓重做入口。
 
 2.5 版接通求实路东段和北苑三公寓南侧横路，重铺三、四公寓前庭，调整北门斜路、路灯和逸夫图书馆前的树位。
 
